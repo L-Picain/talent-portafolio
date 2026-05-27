@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplicacion editorial para analizar acciones, noticias y portafolio personal." />
+  <title>Atlas Capital - Detalle de accion</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="detail">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Atlas Capital inicio">
+      <span class="brand-mark">A</span>
+      <span>Atlas Capital</span>
+    </a>
+
+    <form class="searchbar" id="ticker-search" role="search">
+      <label class="sr-only" for="search-input">Buscar empresa o ticker</label>
+      <input id="search-input" name="query" list="ticker-list" autocomplete="off" placeholder="Buscar empresa o ticker" />
+      <datalist id="ticker-list"></datalist>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <nav class="nav-actions" aria-label="Navegacion principal">
+      <a class="portfolio-pill" href="portfolio.html">Portafolio <strong data-portfolio-count>0</strong></a>
+    </nav>
+  </header>
+
+  <main class="detail-shell">
+    <section class="stock-main">
+      <header class="stock-hero">
+        <div>
+          <p class="eyebrow" data-sector>Nasdaq 100 · Tecnologia de consumo</p>
+          <div class="company-heading">
+            <h1 data-company-name>Apple Inc.</h1>
+            <span class="ticker-badge" data-symbol>AAPL</span>
+          </div>
+        </div>
+        <div class="price-stack" aria-live="polite">
+          <div class="price-row">
+            <strong class="current-price" data-price>$189.98</strong>
+            <span class="day-change positive" data-change>+1.28%</span>
+          </div>
+          <p data-market-note>Ultima actualizacion 15:59 · Mercado abierto</p>
+        </div>
+      </header>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="chart-title">Precio intradia</h2>
+            <p data-chart-summary>Movimiento positivo con volumen estable.</p>
+          </div>
+          <div class="range-tabs" role="tablist" aria-label="Selector de rango temporal">
+            <button type="button" data-range="1H">1H</button>
+            <button type="button" data-range="4H">4H</button>
+            <button type="button" data-range="1D" class="active">1D</button>
+            <button type="button" data-range="1W">1W</button>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <svg id="price-chart" class="price-chart" viewBox="0 0 900 440" role="img" aria-label="Grafico de precio"></svg>
+        </div>
+      </section>
+
+      <section class="fundamental-section" aria-labelledby="fundamental-title">
+        <div class="section-heading compact">
+          <div>
+            <h2 id="fundamental-title">Analisis fundamental</h2>
+            <p data-analysis-summary>Empresa de alta calidad con flujo de caja consistente.</p>
+          </div>
+        </div>
+        <div class="analysis-grid">
+          <article>
+            <span>Fortaleza</span>
+            <strong data-strength>Flujo de caja libre y recompra de acciones.</strong>
+          </article>
+          <article>
+            <span>Riesgo</span>
+            <strong data-risk>Dependencia del ciclo de renovacion de hardware.</strong>
+          </article>
+          <article>
+            <span>Lectura</span>
+            <strong data-reading>Valuacion exigente, pero con margen operativo solido.</strong>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel metrics-panel" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Metricas clave</h2>
+        <div class="metric-list" data-metrics></div>
+      </section>
+
+      <button class="add-portfolio-button" type="button" data-add-portfolio>Anadir al portafolio</button>
+
+      <section class="panel news-panel" aria-labelledby="news-title">
+        <h2 id="news-title">Noticias recientes</h2>
+        <div class="news-list" data-news></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio personal de acciones guardadas en Atlas Capital." />
+  <title>Atlas Capital - Portafolio</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="portfolio">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Atlas Capital inicio">
+      <span class="brand-mark">A</span>
+      <span>Atlas Capital</span>
+    </a>
+
+    <form class="searchbar" id="ticker-search" role="search">
+      <label class="sr-only" for="search-input">Buscar empresa o ticker</label>
+      <input id="search-input" name="query" list="ticker-list" autocomplete="off" placeholder="Buscar empresa o ticker" />
+      <datalist id="ticker-list"></datalist>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <nav class="nav-actions" aria-label="Navegacion principal">
+      <a class="portfolio-pill active" href="portfolio.html">Portafolio <strong data-portfolio-count>0</strong></a>
+    </nav>
+  </header>
+
+  <main class="portfolio-shell">
+    <section class="portfolio-hero">
+      <p class="eyebrow">Portafolio personal</p>
+      <div>
+        <h1>Empresas guardadas</h1>
+        <p>Una lista editorial y enfocada para seguir tus acciones favoritas antes de hacer un analisis mas profundo.</p>
+      </div>
+    </section>
+
+    <section class="portfolio-summary" aria-label="Resumen del portafolio">
+      <article>
+        <span>Empresas</span>
+        <strong data-summary-count>0</strong>
+      </article>
+      <article>
+        <span>Capitalizacion combinada</span>
+        <strong data-summary-cap>$0</strong>
+      </article>
+      <article>
+        <span>Promedio diario</span>
+        <strong data-summary-change>0.00%</strong>
+      </article>
+    </section>
+
+    <section class="portfolio-table-card" aria-labelledby="portfolio-title">
+      <div class="section-heading compact">
+        <div>
+          <h2 id="portfolio-title">Watchlist</h2>
+          <p>Selecciona una empresa para volver a su pantalla de detalle.</p>
+        </div>
+      </div>
+      <div class="portfolio-list" data-portfolio-list></div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
